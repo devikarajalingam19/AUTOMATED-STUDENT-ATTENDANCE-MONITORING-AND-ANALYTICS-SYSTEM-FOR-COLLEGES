@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Bar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('images/5180211.jpg') no-repeat center center;
+            background-size: contain;
+            background-attachment: fixed;
+            height: 100vh;
+            text-align: center;
+        }
+        .navbar {
+            background-color: rgba(44, 62, 80, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            color: white;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-links li {
+            position: relative;
+            margin: 0 15px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            padding: 10px 15px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            background-color: #34495e;
+            border-radius: 5px;
+        }
+        .dropdown {
+            display: none;
+            position: absolute;
+            background-color: rgba(52, 73, 94, 0.9);
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            top: 40px;
+            left: 0;
+            width: 180px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .dropdown li {
+            width: 100%;
+        }
+        .dropdown a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .title {
+            font-size: 30px;
+            font-weight: bold;
+            color: black;
+            /*margin-top: 20px;*/
+            padding-top: 5px;
+            padding-bottom: 10px;
+            
+            background-color: #FF735C;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: rgba(44, 62, 80, 0.9);
+                position: absolute;
+                top: 60px;
+                left: 0;
+                padding: 10px 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li {
+                text-align: center;
+                margin: 10px 0;
+            }
+            .dropdown {
+                position: static;
+                box-shadow: none;
+                background-color: rgba(44, 62, 80, 0.9);
+                width: 100%;
+            }
+            .dropdown a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li>
+                <a href="student-login.jsp">Student</a>
+<!--                <ul class="dropdown">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>-->
+            </li>
+            <li>
+                <a href="teacher-login.jsp">Teacher</a>
+<!--                <ul class="dropdown">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Assignments</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>-->
+            </li>
+            <li>
+                <a href="admin-login.jsp">Admin</a>
+<!--                <ul class="dropdown">
+                    <li><a href="#">Manage Users</a></li>
+                    <li><a href="#">Reports</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>-->
+            </li>
+        </ul>
+    </nav>
+
+    <div class="title">AUTOMATED STUDENT ATTENDANCE MONITORING SYSTEM</div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
